@@ -1,8 +1,8 @@
 import os
 from math import gcd as G,isqrt as S
-b=bytearray(b"\x01")*1001;b[0]=b[1]=0
-for i in range(2,32):
- if b[i]:b[i*i:1001:i]=bytes((1000-i*i)//i+1)
+b=bytearray(b"\x01")*10001;b[0]=b[1]=0
+for i in range(2,101):
+ if b[i]:b[i*i:10001:i]=bytes((10000-i*i)//i+1)
 SM=[i for i,v in enumerate(b)if v];PR=1
 for p in SM:PR*=p
 def prime(n):

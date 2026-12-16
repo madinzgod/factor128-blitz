@@ -11,7 +11,7 @@ time wins.
 
 ## Approach
 
-- One `gcd` against the primorial of all primes up to 1000 strips every
+- One `gcd` against the primorial of all primes up to 10000 strips every
   small factor in C speed, instead of 168 Python trial divisions.
 - Deterministic Miller-Rabin with base sets tiered by size (3 bases below
   4.76e9, 4 below 1.13e12, 5 below 2.16e12, the known 7-base set above).
