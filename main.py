@@ -1,11 +1,9 @@
 import os
-from math import gcd as G,isqrt as S
+from math import gcd as G,isqrt as S,prod
 b=bytearray(b"\x01")*10001;b[0]=b[1]=0
 for i in range(2,101):
  if b[i]:b[i*i:10001:i]=bytes((10000-i*i)//i+1)
-SM=[i for i,v in enumerate(b)if v]
-from math import prod
-PR=prod(SM)
+SM=[i for i,v in enumerate(b)if v];PR=prod(SM)
 def prime(n):
  if n<4759123141:A=(2,7,61)
  elif n<1122004669633:A=(2,13,23,1662803)
