@@ -15,9 +15,12 @@ time wins.
   small factor in C speed, instead of 168 Python trial divisions.
 - Deterministic Miller-Rabin with base sets tiered by size (3 bases below
   4.76e9, 4 below 1.13e12, 5 below 2.16e12, the known 7-base set above).
-- Pollard's rho with Brent cycle search and gcd batching every 256 steps
+- Pollard's rho with Brent cycle search and gcd batching every 512 steps
   splits the hard composites; a perfect-square shortcut handles prime
-  squares directly.
+  squares, and 256 Fermat steps (mod-16 filtered, so isqrt runs only on
+  plausible squares) split near-equal prime factors instantly.
+- v2 is 1831 bytes, half the 3663-byte v1, same algorithm family with
+  the wider gcd batch and the Fermat filter added.
 
 `main.py` reads the single `/input/<id>.in` file (or `MAKEFUN_INPUT_DIR`)
 and writes prime factors, non-decreasing, one line per number, to
