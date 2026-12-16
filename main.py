@@ -38,7 +38,7 @@ def brent(n,c,y):
  return g
 def factor(n,out):
  if n==1:return
- if prime(n):out.append(n);return
+ if n<10**8 or prime(n):out.append(n);return
  r=S(n)
  if r*r==n:factor(r,out);factor(r,out);return
  if n>10**12:
